@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d10">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Reservas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../comun/css/styles.css">
+  <style>
+    .demo-flag { font: 600 10.5px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--line-acc); border-radius: 99px; padding: 3px 9px; margin-left: auto; margin-right: 10px; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <button class="brand" id="brand" aria-label="Inicio">
+        <span class="logo" id="logo"></span>
+        <span class="brand-name" id="brandName"></span>
+      </button>
+      <span class="demo-flag" title="Precios y horarios de ejemplo">Demo</span>
+      <a class="ig-btn" id="igBtn" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+    </header>
+
+    <main id="views">
+      <section class="view on" data-v="inicio" id="vInicio"></section>
+      <section class="view" data-v="carta" id="vCarta"></section>
+      <section class="view" data-v="reservar" id="vReservar"></section>
+      <section class="view" data-v="pedido" id="vPedido"></section>
+      <section class="view" data-v="mis" id="vMis"></section>
+    </main>
+
+    <nav class="tabbar" id="tabbar"></nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sheet-bg" id="sheetBg" hidden></div>
+    <div class="sheet" id="sheet" hidden></div>
+  </div>
+
+  <script src="negocio.js"></script>
+  <script src="../comun/js/hdemo.js"></script>
+  <script src="../comun/js/happ.js"></script>
+</body>
+</html>

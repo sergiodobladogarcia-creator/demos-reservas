@@ -16,7 +16,11 @@
     ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     wa: '<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>',
   };
-  const TABS = [["inicio", "Inicio"], ["servicios", "Servicios"], ["reservar", "Reservar"], ["trabajos", "Trabajos"], ["citas", "Mis citas"]];
+  // Vocabulario del negocio (en las demos viene de negocio.js; por defecto, peluquería)
+  const V = Object.assign({ negocio: "la peluquería", profesional: "el peluquero", trabajos: "Trabajos", trabajosSub: "Clientes reales. Toca uno y pide el mismo corte.",
+    ultimos: "Últimos trabajos", quiero: "Quiero este corte", repetir: "Repetir último corte", extra: null }, (window.DEMO && window.DEMO.vocab) || {});
+  const HAY_TRABAJOS = !(window.DEMO && Array.isArray(window.DEMO.trabajos) && !window.DEMO.trabajos.length);
+  const TABS = [["inicio", "Inicio"], ["servicios", "Servicios"], ["reservar", "Reservar"], ["trabajos", V.trabajos], ["citas", "Mis citas"]].filter(([v]) => v !== "trabajos" || HAY_TRABAJOS);
   const DOW = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
   const DOW_L = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
   const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
@@ -130,6 +134,7 @@
     if (nf) { const i = Math.round((fromKey(nf.date) - fromKey(todayKey())) / 864e5); nfTxt = `${i === 0 ? "Hoy" : i === 1 ? "Mañana" : DOW[fromKey(nf.date).getDay()]} ${fromMin(nf.t)}`; }
     const hero = a.portada_url
       ? (/\.(mp4|webm|mov)(\?|$)/i.test(a.portada_url) ? `<video src="${esc(a.portada_url)}" autoplay muted loop playsinline></video>` : `<img class="cover" src="${esc(a.portada_url)}" alt="">`)
+      : window.DEMO && window.DEMO.heroSvg ? window.DEMO.heroSvg
       : /barber/i.test(a.tipo || "")
         ? `<svg class="hero-art" viewBox="0 0 100 125" aria-hidden="true"><path d="M8 125c4-20 20-28 42-28s38 8 42 28z" fill="#0d0d10"/><rect x="42" y="78" width="16" height="20" fill="#2c231b"/><ellipse cx="50" cy="58" rx="22" ry="27" fill="#3d3027"/><path d="M27 52c0-17 10-28 23-28s23 11 23 28c-3-6-8-10-23-10s-20 4-23 10z" fill="#0f0d0b"/><path d="M28 55c3-5 9-8 22-8s19 3 22 8" stroke="var(--gold)" stroke-width=".8" fill="none" opacity=".7"/></svg>`
         : `<svg class="hero-art" viewBox="0 0 100 125" aria-hidden="true"><path d="M22 60c-6 26-4 50 4 65h48c8-15 10-39 4-65z" fill="#120e0c"/><path d="M8 125c4-20 20-28 42-28s38 8 42 28z" fill="#0d0d10"/><rect x="43" y="78" width="14" height="20" fill="#2c231b"/><ellipse cx="50" cy="58" rx="20" ry="26" fill="#3d3027"/><path d="M26 66c-4-28 8-44 25-44 16 0 27 14 23 44-3-14-9-24-22-26-6 8-16 14-26 26z" fill="#15100d"/><path d="M30 50c6-12 14-18 24-20" stroke="var(--gold)" stroke-width=".9" fill="none" opacity=".7"/></svg>`;
@@ -148,7 +153,7 @@
         <div class="stat"><b>${nfTxt}</b><span>Próximo hueco libre</span></div>
         <div class="stat"><b><span class="dot" style="background:${open ? "var(--ok)" : "var(--bad)"}"></span>${open ? "Abierto" : "Cerrado"}</b><span>${open ? "Hasta las " + open : "Mira el horario abajo"}</span></div>
       </div>
-      ${reels.length ? `<div class="sec"><h3>Últimos trabajos</h3><button class="link" data-go="trabajos">Ver todos</button></div>
+      ${reels.length ? `<div class="sec"><h3>${esc(V.ultimos)}</h3><button class="link" data-go="trabajos">Ver todos</button></div>
       <div class="reels hscroll">${reels.map((o) => mediaTile(o.w, o.i, "reel")).join("")}</div>` : ""}
       <div class="sec"><h3>Los más pedidos</h3><button class="link" data-go="servicios">Carta completa</button></div>
       <div class="stack">${top.map((s) => svcRow(s)).join("")}</div>
@@ -229,6 +234,7 @@
         </div>
         <div class="field"><label class="label" for="bkName">Tu nombre</label><input id="bkName" autocomplete="name" value="${esc(local.nombre)}" placeholder="Nombre y apellido"></div>
         <div class="field"><label class="label" for="bkTel">Teléfono (WhatsApp)</label><input id="bkTel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(local.tel)}" placeholder="600 123 456"></div>
+        ${V.extra ? `<div class="field"><label class="label" for="bkExtra">${esc(V.extra.label)}</label><input id="bkExtra" autocomplete="off" value="${esc(local.extra || "")}" placeholder="${esc(V.extra.placeholder || "")}"></div>` : ""}
         ${bk.err ? `<div class="err">${esc(bk.err)}</div>` : ""}
         <button class="btn" id="bkConfirm" ${bk.saving ? "disabled" : ""}>${bk.saving ? "Reservando…" : bk.editing ? "Guardar cambio" : "Confirmar cita"}</button>`
       : `${bk.err ? `<div class="err">${esc(bk.err)}</div>` : ""}<p class="sub" style="text-align:center">Elige una hora para continuar.</p>`}`;
@@ -239,7 +245,7 @@
     const estilos = [...new Set(N.trabajos.map((w) => w.estilo))];
     const items = N.trabajos.map((w, i) => ({ w, i })).filter((o) => galFilter === "Todos" || o.w.estilo === galFilter);
     $("#vTrabajos").innerHTML = `
-      <div><h2 class="h-page">Trabajos</h2><p class="sub">Clientes reales. Toca uno y pide el mismo corte.</p></div>
+      <div><h2 class="h-page">${esc(V.trabajos)}</h2><p class="sub">${esc(V.trabajosSub)}</p></div>
       ${A().instagram ? `<a class="ig-strip" href="https://instagram.com/${esc(A().instagram)}" target="_blank" rel="noopener">
         <span class="ig-logo">${I.ig}</span><span style="flex:1"><b>@${esc(A().instagram)}</b><br><span class="sub">Más vídeos en Instagram</span></span><span class="link">Seguir</span></a>` : ""}
       <div class="chips wrap">${["Todos", ...estilos].map((f) => `<button class="chip ${f === galFilter ? "on" : ""}" data-gal="${esc(f)}">${esc(f)}</button>`).join("")}</div>
@@ -261,15 +267,15 @@
           <div class="row"><button class="btn ghost small" data-edit="${c.id}">Cambiar</button><button class="btn danger small" data-cancel="${c.id}">Cancelar</button></div>
         </div>`).join("")
         : `<div class="empty">No tienes citas pendientes en este móvil.<br><br><button class="btn small" data-go="reservar" style="width:auto;display:inline-flex">Reservar ahora</button></div>`}
-      <div class="loyal">
+      ${n ? `<div class="loyal">
         <div class="sec"><h3>Tarjeta de fidelidad</h3><span class="sub">${stamps} de ${n}</span></div>
         <div class="stamps" style="grid-template-columns:repeat(${n + 1},1fr)">${Array.from({ length: n + 1 }, (_, i) => i < stamps ? `<div class="stamp f">${I.check}</div>` : i === n ? `<div class="stamp">%</div>` : `<div class="stamp">${i + 1}</div>`).join("")}</div>
-        <span class="sub">${esc(A().premio)}. Se sella cuando el peluquero marca tu cita como hecha.</span>
-      </div>
+        <span class="sub">${esc(A().premio)}. Se sella cuando ${esc(V.profesional)} marca tu cita como hecha.</span>
+      </div>` : ""}
       ${hist.length ? `<div class="sec"><h3>Historial</h3></div>
       <div>${hist.map((h) => `<div class="hist"><b>${esc(h.servicio_nombre)}</b><span>${fmtShort(h.fecha)} · ${euros(h.precio)}</span></div>`).join("")}</div>
-      <button class="btn ghost" data-repeat="1">Repetir último corte</button>` : ""}
-      <div class="owner"><a class="link" href="panel.html">¿Eres el peluquero? Entra en tu panel →</a></div>`;
+      <button class="btn ghost" data-repeat="1">${esc(V.repetir)}</button>` : ""}
+      <div class="owner"><a class="link" href="panel.html">¿Eres ${esc(V.profesional)}? Entra en tu panel →</a></div>`;
   };
 
   // ---------- Acciones ----------
@@ -279,7 +285,8 @@
   }
 
   async function confirmBooking() {
-    const nombre = $("#bkName").value.trim(), tel = $("#bkTel").value.trim();
+    const nombre = $("#bkName").value.trim(), tel = $("#bkTel").value.trim(), extra = ($("#bkExtra") || {}).value || "";
+    local.extra = extra.trim();
     local.nombre = nombre; local.tel = tel; saveLocal();
     if (nombre.length < 2) { bk.err = "Escribe tu nombre para reservar."; return RENDER.reservar(); }
     if (tel.replace(/\D/g, "").length < 9) { bk.err = "El teléfono debe tener al menos 9 cifras."; return RENDER.reservar(); }
@@ -288,7 +295,7 @@
     // Al cambiar una cita, primero se libera la antigua para poder elegir su mismo hueco
     const old = editing && mias.find((c) => c.id === editing);
     if (old) await SB.rpc("cancelar_cita", { p_id: old.id, p_token: old.token });
-    const { data, error } = await SB.rpc("reservar", { p_servicio: bk.svc, p_profesional: bk.pro === "any" ? null : bk.pro, p_fecha: bk.date, p_hora: fromMin(bk.t), p_nombre: nombre, p_tel: tel });
+    const { data, error } = await SB.rpc("reservar", { p_servicio: bk.svc, p_profesional: bk.pro === "any" ? null : bk.pro, p_fecha: bk.date, p_hora: fromMin(bk.t), p_nombre: nombre, p_tel: tel, ...(V.extra && extra.trim() ? { p_notas: `${V.extra.label}: ${extra.trim()}` } : {}) });
     bk.saving = false;
     if (error) {
       bk.err = (error.message || "No se ha podido reservar. Inténtalo de nuevo.") + (old ? " Tu cita anterior se ha cancelado: elige otra hora." : "");
@@ -320,7 +327,7 @@
     openSheet(`
       <div class="media big">${mediaInner(w, i, true)}</div>
       <div class="sec"><div><h3>${esc(w.titulo)}</h3><span class="sub">${w.tipo === "video" ? "Reel" : "Foto"} · ${esc(w.estilo)}</span></div>${s ? `<span class="price">${euros(s.precio)}</span>` : ""}</div>
-      ${s && s.activo ? `<button class="btn" data-want="${s.id}">Quiero este corte</button>` : `<button class="btn" data-go="reservar">Reservar cita</button>`}
+      ${s && s.activo ? `<button class="btn" data-want="${s.id}">${esc(V.quiero)}</button>` : `<button class="btn" data-go="reservar">Reservar cita</button>`}
       ${A().instagram ? `<a class="btn ghost" href="https://instagram.com/${esc(A().instagram)}" target="_blank" rel="noopener">Ver en Instagram</a>` : ""}`);
   }
 
@@ -394,7 +401,7 @@
       await Promise.all([cargarOcupado(), cargarMias()]);
     } catch (err) {
       console.error(err);
-      $("#vInicio").innerHTML = `<div class="empty">No se ha podido cargar la peluquería. Revisa tu conexión.<br><br><button class="btn small" onclick="location.reload()" style="width:auto;display:inline-flex">Reintentar</button></div>`;
+      $("#vInicio").innerHTML = `<div class="empty">No se ha podido cargar ${V.negocio}. Revisa tu conexión.<br><br><button class="btn small" onclick="location.reload()" style="width:auto;display:inline-flex">Reintentar</button></div>`;
       return;
     }
     const a = A();

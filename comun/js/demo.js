@@ -61,9 +61,11 @@ window.CONFIG = { resenas: window.DEMO.resenas || [] };
       citas: [], bloqueos: [],
     };
     // Clientes de ejemplo: los primeros vienen mucho más (clientes frecuentes)
-    const NOM = ["Lucía", "María", "Carmen", "Laura", "Ana", "Marta", "Elena", "Paula", "Sara", "Cristina", "Raquel", "Rocío", "Isabel", "Pilar", "Silvia", "Nuria", "Irene", "Alba", "Beatriz", "Noelia", "Sonia", "Patricia", "Andrea", "Julia", "Lorena", "Inés", "Teresa", "Mónica"];
+    const NOM = D.nombres || ["Lucía", "María", "Carmen", "Laura", "Ana", "Marta", "Elena", "Paula", "Sara", "Cristina", "Raquel", "Rocío", "Isabel", "Pilar", "Silvia", "Nuria", "Irene", "Alba", "Beatriz", "Noelia", "Sonia", "Patricia", "Andrea", "Julia", "Lorena", "Inés", "Teresa", "Mónica"];
     const AP = ["G.", "M.", "R.", "S.", "L.", "F.", "D.", "P.", "J.", "C."];
-    const clientes = NOM.map((n, i) => ({ nombre: `${n} ${AP[i % AP.length]}`, tel: `600 000 ${String(100 + i).slice(-3)}`, peso: i < 6 ? 6 : i < 14 ? 2.5 : 1, perdida: i >= 6 && i < 10 }));
+    // Unos 120 clientes: pocos muy habituales, bastantes ocasionales
+    const clientes = Array.from({ length: 120 }, (_, i) => ({ nombre: `${NOM[i % NOM.length]} ${AP[(i + Math.floor(i / NOM.length) * 3) % AP.length]}`, tel: `600 000 ${String(100 + i).padStart(3, "0")}`,
+      peso: i < 8 ? 3 : i < 40 ? 1 : 0.35, perdida: i >= 8 && i < 12 }));
     const pesoTotal = clientes.reduce((a, c) => a + c.peso, 0);
     // Unas pocas clientas habituales dejan de venir hace más de un mes (para «Hace tiempo que no vienen»)
     const cliente = (dia) => { for (;;) { let r = rnd() * pesoTotal, c = clientes[0]; for (const x of clientes) { r -= x.peso; if (r <= 0) { c = x; break; } } if (!(c.perdida && dia > -40)) return c; } };
@@ -86,7 +88,7 @@ window.CONFIG = { resenas: window.DEMO.resenas || [] };
             if (pasada && r < 0.04) estado = "no_vino"; else if (r < 0.07) estado = "cancelada";
             const creado = new Date(f.getTime() - (2 + Math.floor(rnd() * 10)) * 864e5);
             db.citas.push({ id: uid() + db.citas.length, fecha, hora: fromMin(t), min: x.min, servicio_id: x.id, servicio_nombre: x.nombre, precio: x.precio,
-              profesional_id: p.id, cliente_nombre: c.nombre, cliente_tel: c.tel, origen: rnd() < 0.6 ? "app" : "panel", notas: "", estado,
+              profesional_id: p.id, cliente_nombre: c.nombre, cliente_tel: c.tel, origen: rnd() < 0.6 ? "app" : "panel", notas: D.notaEjemplo ? D.notaEjemplo(clientes.indexOf(c)) : "", estado,
               creado: (creado > new Date() ? new Date(Date.now() - rnd() * 2 * 864e5) : creado).toISOString(), token: uid() });
             t += x.min;
           } else t += 30;
@@ -186,7 +188,7 @@ window.CONFIG = { resenas: window.DEMO.resenas || [] };
     ocupado: ({ desde, hasta }) => ({ data: ocupadoEn(desde, hasta) }),
     mis_citas: ({ p_tokens }) => { load(); return { data: DB.citas.filter((c) => p_tokens.includes(c.token)) }; },
     async cancelar_cita({ p_id, p_token }) { await SB.from("citas").update({ estado: "cancelada" }).eq("id", p_id).eq("token", p_token); return { data: true }; },
-    async reservar({ p_servicio, p_profesional, p_fecha, p_hora, p_nombre, p_tel }) {
+    async reservar({ p_servicio, p_profesional, p_fecha, p_hora, p_nombre, p_tel, p_notas }) {
       load();
       const s = DB.servicios.find((x) => same(x.id, p_servicio));
       if (!s) return { error: { message: "Ese servicio ya no existe." } };
@@ -194,7 +196,7 @@ window.CONFIG = { resenas: window.DEMO.resenas || [] };
       const pro = p_profesional || (DB.equipo.find((p) => p.activo && libre(p_fecha, ini, s.min, p.id)) || {}).id;
       if (!pro || !libre(p_fecha, ini, s.min, pro)) return { error: { message: "Esa hora se acaba de ocupar. Elige otra." } };
       const { data } = await SB.from("citas").insert({ fecha: p_fecha, hora: p_hora, min: s.min, servicio_id: s.id, servicio_nombre: s.nombre, precio: s.precio,
-        profesional_id: pro, cliente_nombre: p_nombre, cliente_tel: p_tel, origen: "app", notas: "" });
+        profesional_id: pro, cliente_nombre: p_nombre, cliente_tel: p_tel, origen: "app", notas: p_notas || "" });
       return { data: { token: data[0].token, profesional_id: pro } };
     },
   };

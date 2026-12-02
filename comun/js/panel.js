@@ -38,7 +38,7 @@
   // Mensajes de WhatsApp que manda el peluquero
   const msgConfirm = (c) => `Hola ${c.cliente_nombre.split(" ")[0]}, te confirmamos tu cita en ${A().nombre}: ${c.servicio_nombre} el ${fmtLong(c.fecha).toLowerCase()} a las ${c.hora.slice(0, 5)}. ¡Te esperamos!`;
   const msgReminder = (c) => `Hola ${c.cliente_nombre.split(" ")[0]}, te recordamos tu cita ${c.fecha === dKey(addDays(new Date(), 1)) ? "de mañana" : "del " + fmtShort(c.fecha)} a las ${c.hora.slice(0, 5)} en ${A().nombre} (${A().direccion}). Si no puedes venir, avísanos por aquí.`;
-  const msgThanks = (c) => `Gracias por venir, ${c.cliente_nombre.split(" ")[0]}. Si te ha gustado el resultado, nos ayudas mucho dejando una reseña o etiquetándonos en Instagram @${A().instagram}.`;
+  const msgThanks = (c) => `Gracias por venir, ${c.cliente_nombre.split(" ")[0]}. Si te ha gustado el resultado, nos ayudas mucho dejando una reseña en Google${A().instagram ? ` o etiquetándonos en Instagram @${A().instagram}` : ""}.`;
 
   // ---------- Sesión ----------
   let signup = false;
@@ -46,7 +46,7 @@
     const { data } = await SB.auth.getSession();
     if (!data.session) return showLogin();
     const { data: ok, error } = await SB.rpc("es_admin");
-    if (error || !ok) { await SB.auth.signOut(); return showLogin("Esta cuenta no tiene permiso para gestionar la peluquería."); }
+    if (error || !ok) { await SB.auth.signOut(); return showLogin("Esta cuenta no tiene permiso para gestionar el negocio."); }
     $("#login").hidden = true; $("#panel").hidden = false;
     await reloadNegocio();
     $("#nav").innerHTML = SECTIONS.map(([v, l]) => `<button data-nav="${v}">${l}${v === "avisos" ? '<span class="pill" id="pillNew" hidden></span>' : ""}</button>`).join("");
@@ -62,7 +62,7 @@
     signup = !signup;
     $("#lgBtn").textContent = signup ? "Crear cuenta" : "Entrar";
     $("#lgToggle").textContent = signup ? "Ya tengo cuenta: entrar" : "¿Primera vez? Crear la cuenta del dueño";
-    $("#loginSub").textContent = signup ? "La primera cuenta que se crea queda como dueño de la peluquería. Te llegará un correo para confirmarla." : "Entra con tu correo para ver tu agenda y gestionar la peluquería.";
+    $("#loginSub").textContent = signup ? "La primera cuenta que se crea queda como dueño del negocio. Te llegará un correo para confirmarla." : "Entra con tu correo para ver tu agenda y gestionar el negocio.";
     $("#lgPass").autocomplete = signup ? "new-password" : "current-password";
     $("#lgErr").textContent = "";
   });
@@ -167,7 +167,7 @@
           if (st) {
             const isNew = st.origen === "app" && Date.now() - new Date(st.creado).getTime() < 864e5;
             const flash = isNew && !vistas.has(st.id); vistas.add(st.id);
-            rows += `<div class="ag cita ${st.estado} ${flash ? "flash" : ""}" data-cita="${st.id}" tabindex="0"><time>${st.hora}</time><div><b>${esc(st.cliente_nombre)} ${isNew ? '<span class="chip nueva">Nueva</span>' : ""}</b><small>${esc(st.servicio_nombre)} · ${st.min} min · ${euros(st.precio)}</small></div><span class="chip ${st.estado}">${ESTADOS[st.estado]}</span></div>`;
+            rows += `<div class="ag cita ${st.estado} ${flash ? "flash" : ""}" data-cita="${st.id}" tabindex="0"><time>${st.hora}</time><div><b>${esc(st.cliente_nombre)} ${isNew ? '<span class="chip nueva">Nueva</span>' : ""}</b><small>${esc(st.servicio_nombre)} · ${st.min} min · ${euros(st.precio)}${st.notas ? ` · ${esc(st.notas)}` : ""}</small></div><span class="chip ${st.estado}">${ESTADOS[st.estado]}</span></div>`;
           } else if (inside) continue;
           else if (blk) rows += `<div class="ag block"><time>${fromMin(t)}</time><div class="t">Bloqueado</div><div class="acts" style="opacity:1"><button class="mini" data-unblock="${blk.id}">Liberar</button></div></div>`;
           else rows += `<div class="ag free"><time>${fromMin(t)}</time><div class="t">Libre</div><div class="acts"><button class="mini" data-new="${p.id}|${fromMin(t)}">+ Cita</button><button class="mini" data-block="${p.id}|${fromMin(t)}">Bloquear</button></div></div>`;
@@ -191,7 +191,7 @@
         <div class="kpi"><b>${euros(hechas)}</b><span>Cobrado (citas hechas)</span></div>
         <div class="kpi"><b>${openMin ? Math.round((busyMin / openMin) * 100) : 0} %</b><span>Ocupación</span></div>
       </div>
-      ${ranges.length ? `<div class="cols">${cols}</div>` : `<div class="empty">La peluquería está cerrada este día. Puedes cambiar el horario en «Equipo y horario».</div>`}
+      ${ranges.length ? `<div class="cols">${cols}</div>` : `<div class="empty">Este día está cerrado. Puedes cambiar el horario en «Equipo y horario».</div>`}
       ${canc.length ? `<div class="card"><h3>Canceladas este día</h3><div class="list">${canc.map((c) => `<div class="item"><div><b>${c.hora} · ${esc(c.cliente_nombre)}</b><div class="sub">${esc(c.servicio_nombre)} · ${esc(proById(c.profesional_id).nombre)}</div></div><div class="acts"><a class="btn wa small" target="_blank" rel="noopener" href="${waLink(c.cliente_tel, `Hola ${c.cliente_nombre.split(" ")[0]}, hemos visto que has cancelado tu cita. ¿Quieres que te busquemos otro hueco?`)}">WhatsApp</a></div></div>`).join("")}</div></div>` : ""}`;
   };
 
@@ -207,7 +207,7 @@
         <span>Teléfono</span><b><span style="user-select:all">${esc(c.cliente_tel)}</span></b>
         <span>Reservada</span><b>${new Date(c.creado).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</b>
       </div>
-      <label class="field"><span>Notas internas</span><textarea id="cNotas" rows="2" placeholder="Ej.: degradado al 0, alérgico a…">${esc(c.notas)}</textarea></label>
+      <label class="field"><span>Notas internas</span><textarea id="cNotas" rows="2" placeholder="Ej.: preferencias, alergias, lo que hay que recordar…">${esc(c.notas)}</textarea></label>
       <div class="label">WhatsApp al cliente</div>
       <div class="row">
         <a class="btn wa small" target="_blank" rel="noopener" href="${waLink(c.cliente_tel, msgConfirm(c))}">Confirmar cita</a>
@@ -549,7 +549,7 @@
     $("#main").innerHTML = `
       <div class="head"><div><span class="label">Datos del negocio</span><h2>Lo que ven tus clientes</h2></div></div>
       <div class="card"><div class="form-grid">
-        ${f("nombre", "Nombre de la peluquería", a.nombre)}
+        ${f("nombre", "Nombre del negocio", a.nombre)}
         ${f("lema", "Frase de portada", a.lema)}
         ${f("ciudad", "Ciudad", a.ciudad)}
         ${f("direccion", "Dirección", a.direccion)}
