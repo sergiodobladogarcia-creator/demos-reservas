@@ -1,6 +1,7 @@
 /* App de clientes: lee el negocio de la base de datos y guarda las reservas allí. */
 (() => {
-  const { pad, toMin, fromMin, dKey, fromKey, addDays, fmtLong, fmtShort, esc, euros } = UT;
+  const { pad, toMin, fromMin, dKey, fromKey, addDays, fmtLong, fmtShort, esc } = UT;
+  const euros = (n) => (Number(n) ? UT.euros(n) : "Gratis");
   const $ = (s, el = document) => el.querySelector(s);
   const LS = "pelu-cliente-v2";
 

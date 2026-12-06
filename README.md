@@ -11,11 +11,15 @@ para enseñárselas en persona.
 | `fisio-marise/` | Fisioterapia Marisé · C. Maestro Marino, 3B | azul |
 | `divet/` | Centro Veterinario Divet · Alameda de la Sagra | ámbar |
 | `neumaticos-nacar/` | Neumáticos Nácar · Tr.ª el Desvío, 36 | naranja |
-| `la-espuela/` | Mesón La Espuela · C. Prim, 51 (reserva de mesa) | cobre |
 | `los-jarabos/` | Los Jarabos · Pl. Colón, 13 (pedidos para recoger) | rojo tomate |
+| `vanesa-cuesta/` | Centro de Estética Vanesa Cuesta · Casarrubuelos | lila |
+| `dental-sixto/` | Clínica dental Sixto · C. Prim, 16 | turquesa claro |
+| `guau-petes/` | Guau Petes, peluquería canina · Mocejón | rosa |
+| `talleres-cipauto/` | Talleres Cipauto · Tr.ª el Desvío, 30 | azul |
+| `asador-pio-pio/` | Asador Don Pío Pío · C. Padilla, 15 (encargos para recoger) | dorado |
 
 ## Qué es real y qué es de ejemplo
-- **Real** (de Google Maps, 2/12/2026): nombre, dirección, nota y número de reseñas. En los 5 negocios nuevos, también el horario (salvo Los Jarabos, que no lo tiene en Google), frases de sus reseñas, los nombres de las veterinarias de Divet y los platos que más mencionan las reseñas de La Espuela y Los Jarabos.
+- **Real** (de Google Maps, 2/12/2026): nombre, dirección, nota y número de reseñas. En los negocios que no son peluquerías, también el horario (salvo Los Jarabos y la clínica dental Sixto, que no lo tienen en Google), frases de sus reseñas, nombres del equipo que salen en las reseñas (Divet, Guau Petes, Vanesa Cuesta) y lo que más destacan las reseñas de Los Jarabos y Pío Pío.
 - **De ejemplo:** servicios, carta, precios y, en las peluquerías, horario, fotos y textos de reseñas. También las citas, reservas, pedidos y clientes del panel. La etiqueta "DEMO" de arriba lo indica.
 - WhatsApp e Instagram están vacíos a propósito. Así, si alguien prueba la demo, no le llegan mensajes al negocio.
 
@@ -30,8 +34,8 @@ Cada demo tiene su panel en `panel.html` (por ejemplo `les-belles/panel.html`). 
 - Una reserva hecha en la app aparece en el panel, siempre que sea en el mismo navegador.
 
 ## Panel de hostelería
-- **La Espuela:** reservas del día agrupadas por hora (con comensales, avisos y botones «Han venido», «No vino» y «Recordar»), carta y precios, resumen de comensales y clientes.
-- **Los Jarabos:** pedidos en tres columnas (nuevos, en preparación y listos), con botón para avisar por WhatsApp cuando está listo. También tiene facturación, lo más vendido, carta y precios, y clientes.
+- **Modo reserva de mesa:** sigue en el código (`D.reservas` en negocio.js) aunque ahora no lo usa ninguna demo.
+- **Los Jarabos y Pío Pío:** pedidos en tres columnas (nuevos, en preparación y listos), con botón para avisar por WhatsApp cuando está listo. También tiene facturación, lo más vendido, carta y precios, y clientes.
 - Un pedido o reserva hecho en la app suena y sale en el panel si está abierto en otra pestaña del mismo navegador. En el móvil, haz la reserva y luego abre el panel.
 
 ## Cómo funciona
