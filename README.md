@@ -9,6 +9,7 @@ para enseñárselas en persona.
 | `anna-oliva/` | Peluquería Anna Oliva · C. San Antón, 3 | verde oliva |
 | `estypel/` | Estypel · C. Esparteros, 13 | turquesa |
 | `fisio-marise/` | Fisioterapia Marisé · C. Maestro Marino, 3B | azul |
+| `elena-contreras/` | Fisioterapeuta Elena Contreras · Alameda de la Sagra (sin ficha en Google: todo de ejemplo salvo nombre y pueblo) | verde menta |
 | `divet/` | Centro Veterinario Divet · Alameda de la Sagra | ámbar |
 | `neumaticos-nacar/` | Neumáticos Nácar · Tr.ª el Desvío, 36 | naranja |
 | `los-jarabos/` | Los Jarabos · Pl. Colón, 13 (pedidos para recoger) | rojo tomate |

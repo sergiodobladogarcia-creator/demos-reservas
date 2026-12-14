@@ -147,7 +147,7 @@
       <div class="hero">${hero}
         <span class="tag">${esc(a.ciudad)} · ${esc(a.tipo || "Peluquería")}</span>
         <h1>${esc(a.lema)}</h1>
-        <div class="sub"><span class="stars">★★★★★</span> ${String(a.valoracion).replace(".", ",")} · ${a.num_resenas} reseñas</div>
+        ${a.valoracion ? `<div class="sub"><span class="stars">★★★★★</span> ${String(a.valoracion).replace(".", ",")} · ${a.num_resenas} reseñas</div>` : (a.subtitulo ? `<div class="sub">${esc(a.subtitulo)}</div>` : "")}
       </div>
       <button class="btn" data-go="reservar">Reservar cita</button>
       <div class="row">
@@ -158,7 +158,7 @@
       <div class="reels hscroll">${reels.map((o) => mediaTile(o.w, o.i, "reel")).join("")}</div>` : ""}
       <div class="sec"><h3>Los más pedidos</h3><button class="link" data-go="servicios">Carta completa</button></div>
       <div class="stack">${top.map((s) => svcRow(s)).join("")}</div>
-      <div class="sec"><h3>Lo que dicen</h3></div>
+      ${CONFIG.resenas.length ? `<div class="sec"><h3>Lo que dicen</h3></div>` : ""}
       <div class="reels hscroll">${CONFIG.resenas.map((r) => `<div class="review"><span class="stars">${"★".repeat(r.estrellas)}</span><p>${esc(r.texto)}</p><b>${esc(r.nombre)}</b></div>`).join("")}</div>
       <div class="info">
         <div class="sec"><h3>${esc(a.direccion)}</h3><span class="sub">${esc(a.ciudad)}</span></div>
