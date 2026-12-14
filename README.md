@@ -18,6 +18,16 @@ para enseñárselas en persona.
 | `guau-petes/` | Guau Petes, peluquería canina · Mocejón | rosa |
 | `talleres-cipauto/` | Talleres Cipauto · Tr.ª el Desvío, 30 | azul |
 | `asador-pio-pio/` | Asador Don Pío Pío · C. Padilla, 15 (encargos para recoger) | dorado |
+| `talleres-royfer/` | Talleres Royfer · Av. de Madrid, 94, Añover de Tajo (datos de Google; servicios y precios de ejemplo) | rojo |
+| `taller-santa-barbara/` | Taller Santa Bárbara · Av. de Portugal, Pantoja (datos de Google; servicios y precios de ejemplo) | ámbar |
+| `peluqueria-maiden/` | Maiden · C. Tahona Vieja, 24, Alameda de la Sagra (datos de Google; servicios y precios de ejemplo) | morado |
+| `we-hair-salon/` | WE Hair Salon · C. Alcázar, 23, Mocejón (datos de Google; servicios y precios de ejemplo) | rosa |
+| `peluqueria-pinardo/` | Pinardo · Pl. Cerro Palacio, Mocejón (datos de Google; servicios y precios de ejemplo) | verde |
+| `tg-barbers/` | Tg Barber's · Av. de Portugal, 36, Pantoja (datos de Google; servicios y precios de ejemplo) | cian |
+| `peluqueria-colors/` | Peluquería Color's · C. Colón, 3, Borox (datos de Google; servicios y precios de ejemplo) | coral |
+| `pachas-peluqueros/` | Pachas Peluqueros · Av. de la Sagra, 82, Numancia de la Sagra (datos de Google; servicios y precios de ejemplo) | dorado |
+| `estetica-amparo/` | Estética Amparo · C. Padilla, 18, Pantoja (datos de Google; servicios y precios de ejemplo) | lila |
+| `fisio-maria-gamero/` | Fisioterapia María Gamero · C. Juncal, 6, Alameda de la Sagra (datos de Google; servicios y precios de ejemplo) | turquesa |
 
 ## Qué es real y qué es de ejemplo
 - **Real** (de Google Maps, 2/12/2026): nombre, dirección, nota y número de reseñas. En los negocios que no son peluquerías, también el horario (salvo Los Jarabos y la clínica dental Sixto, que no lo tienen en Google), frases de sus reseñas, nombres del equipo que salen en las reseñas (Divet, Guau Petes, Vanesa Cuesta) y lo que más destacan las reseñas de Los Jarabos y Pío Pío.
